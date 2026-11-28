@@ -2,7 +2,7 @@
   "schema_version": 2,
   "upstream": "NSRingo/WeatherKit",
   "tag": "v3.3.2",
-  "source_commit": "138e8a379bfff15fb2c35ec630747886751500bb",
+  "source_commit": "45cb603068f3ed65d5b849df98051b3fbdcbe9bb",
   "assets": [
     {
       "name": "iRingo.WeatherKit.yaml",
