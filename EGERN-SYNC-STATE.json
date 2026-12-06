@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "upstream": "NSRingo/WeatherKit",
-  "base_commit": "b2e8549d3c1085a5ae734c0e307ea6072b693f2c",
+  "base_commit": "51c866d80f1ed69107c9c132571da83ce355bb03",
   "role": "weather-module",
   "releases": [
     {

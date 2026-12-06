@@ -2,7 +2,7 @@
   "schema_version": 1,
   "upstream": "NSRingo/WeatherKit",
   "branch": "main",
-  "upstream_commit": "8f7039914bf2c7ec7b2fba0b5d51e551a7092b26",
+  "upstream_commit": "febf3c753ad518cc61610e6be554e1f51d2f965f",
   "mode": "source-sync-preserving-owner-workflows",
-  "checked_at": "2026-12-06T07:18:04.287Z"
+  "checked_at": "2026-12-06T20:21:48.805Z"
 }
