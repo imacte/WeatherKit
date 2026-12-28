@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
   "upstream": "NSRingo/WeatherKit",
-  "base_commit": "51c866d80f1ed69107c9c132571da83ce355bb03",
+  "base_commit": "8aebc4195f034d074047eb158f7230ea58352540",
   "role": "weather-module",
   "releases": [
     {
-      "tag": "v3.3.2",
+      "tag": "v4.0.0",
       "assets": [
         {
-          "path": "release/v3.3.2/iRingo.WeatherKit.yaml",
-          "sha256": "sha256:8a67e8b7ed2cc93a6c5d3ba810166e501e829d9be53db75b811257d4bc539013"
+          "path": "release/v4.0.0/iRingo.WeatherKit.yaml",
+          "sha256": "sha256:4e2bcbced012d32a3b05ad7c02f63ab53afb8dec9e459e2a56c24bdd186b48c5"
         },
         {
-          "path": "release/v3.3.2/response.bundle.js",
-          "sha256": "sha256:ce1db90d77c44fce972db0c2e319845fc1d6a276d41d772c0294882e59d7f999"
+          "path": "release/v4.0.0/response.bundle.js",
+          "sha256": "sha256:f48e0309fb8925ab5e4f2c096567a324c45e5d6340b5e10622e5a4e384a4fd83"
         },
         {
-          "path": "release/v3.3.2/request.bundle.js",
-          "sha256": "sha256:da05af299dd2172e1c25a2bff349cdda268114ee7fc43340cc48da29c76ea033"
+          "path": "release/v4.0.0/request.bundle.js",
+          "sha256": "sha256:364719a335904c36d9aa69107f92fb84c7f9fd45ffd57ed7206a800d0a26f50c"
         }
       ]
     }
@@ -25,8 +25,8 @@
   "managed_paths": [
     "EGERN-MIRROR.json",
     "modules/WeatherKit.yaml",
-    "release/v3.3.2/iRingo.WeatherKit.yaml",
-    "release/v3.3.2/request.bundle.js",
-    "release/v3.3.2/response.bundle.js"
+    "release/v4.0.0/iRingo.WeatherKit.yaml",
+    "release/v4.0.0/request.bundle.js",
+    "release/v4.0.0/response.bundle.js"
   ]
 }
