@@ -1,29 +1,29 @@
 {
   "schema_version": 2,
   "upstream": "NSRingo/WeatherKit",
-  "tag": "v4.0.1",
+  "tag": "v4.1.0",
   "source_commit": "8aebc4195f034d074047eb158f7230ea58352540",
   "assets": [
     {
       "name": "iRingo.WeatherKit.yaml",
-      "path": "release/v4.0.1/iRingo.WeatherKit.yaml",
-      "source": "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.1/iRingo.WeatherKit.yaml",
-      "sourceDigest": "sha256:b7499908f905bd4a2617a36e10eee1edba094c7a7b75e85133c28f8c10a21a70",
-      "sha256": "sha256:b7499908f905bd4a2617a36e10eee1edba094c7a7b75e85133c28f8c10a21a70"
+      "path": "release/v4.1.0/iRingo.WeatherKit.yaml",
+      "source": "https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/iRingo.WeatherKit.yaml",
+      "sourceDigest": "sha256:03850191c425a79d799430b5917de775c88424b85ed7c43593d525148a46ffe9",
+      "sha256": "sha256:03850191c425a79d799430b5917de775c88424b85ed7c43593d525148a46ffe9"
     },
     {
       "name": "response.bundle.js",
-      "path": "release/v4.0.1/response.bundle.js",
-      "source": "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.1/response.bundle.js",
-      "sourceDigest": "sha256:bc4e1705b2fbc461c14498e2fb20568cf36e37a07407bce527072a7f6f5a70e9",
-      "sha256": "sha256:bc4e1705b2fbc461c14498e2fb20568cf36e37a07407bce527072a7f6f5a70e9"
+      "path": "release/v4.1.0/response.bundle.js",
+      "source": "https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/response.bundle.js",
+      "sourceDigest": "sha256:c4fba1badf4f13773a3b9794005bc1b3e34a170348c6e39b9ea157cd7f04d8c2",
+      "sha256": "sha256:c4fba1badf4f13773a3b9794005bc1b3e34a170348c6e39b9ea157cd7f04d8c2"
     },
     {
       "name": "request.bundle.js",
-      "path": "release/v4.0.1/request.bundle.js",
-      "source": "https://github.com/NSRingo/WeatherKit/releases/download/v4.0.1/request.bundle.js",
-      "sourceDigest": "sha256:fd018fd93e60e5912e8d4b6c72c3ca53b5567947f01e2c5f8a64468237e8192f",
-      "sha256": "sha256:fd018fd93e60e5912e8d4b6c72c3ca53b5567947f01e2c5f8a64468237e8192f"
+      "path": "release/v4.1.0/request.bundle.js",
+      "source": "https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/request.bundle.js",
+      "sourceDigest": "sha256:264b6a65b8eb5f3ff45c4de4d1b1e13884cb9178bbe4bad6e5a3d00505fa043f",
+      "sha256": "sha256:264b6a65b8eb5f3ff45c4de4d1b1e13884cb9178bbe4bad6e5a3d00505fa043f"
     }
   ],
   "update_policy": "Stable releases checked every six hours; assets are verified before module URLs are published."
