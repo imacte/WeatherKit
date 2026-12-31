@@ -17,7 +17,7 @@ compat_arguments:
   API.QWeather.Host: devapi.qweather.com
   API.QWeather.Token: ''
   API.WAQI.Token: ''
-  Storage: Argument
+  Storage: PersistentStore
   LogLevel: WARN
 compat_arguments_desc: |
   DataSets: [数据集]
@@ -81,10 +81,10 @@ compat_arguments_desc: |
   WAQI API 令牌，填写此字段将自动使用WAQI高级API
 
   Storage: [储存] 配置类型
-      ├ Argument: 优先使用 $argument，其次使用 PersistentStore (BoxJs)，最后使用 database.mjs 的默认配置
-      ├ PersistentStore: 优先使用来自 BoxJs 等，由 $persistentStore 提供的配置，其次使用 $argument，最后使用 database.mjs 的默认配置
+      ├ Argument: 优先使用模块参数，再读取偏好面板或 BoxJs 的设置
+      ├ PersistentStore: 优先使用偏好面板或 BoxJs 的设置，再读取模块参数
       └ database: 只使用由作者的 database.mjs 文件提供的默认配置，其他任何自定义配置不再起作用
-  仅可通过 $argument 设置。默认使用 Argument，配置优先级为 database -> PersistentStore (BoxJs) -> $argument；选择 PersistentStore 时为 database -> $argument -> PersistentStore (BoxJs)。
+  仅可通过模块参数设置。默认使用 PersistentStore，未设置的选项依次使用模块参数和脚本默认值。
 
   LogLevel: [调试] 日志等级
       ├ OFF: 关闭
@@ -94,7 +94,7 @@ compat_arguments_desc: |
       ├ DEBUG: 🅱️ 调试
       └ ALL: 全部
   选择脚本日志的输出等级，低于所选等级的日志将全部输出。
-open_url: http://boxjs.com/#/app/iRingo.WeatherKit
+open_url: https://nsringo.github.io/preferences/
 author: VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProMax],hhh2210[https://github.com/hhh2210]
 homepage: https://NSRingo.github.io/guide/Weather/weather-kit
 icon: https://developer.apple.com/assets/elements/icons/weatherkit/weatherkit-128x128.png
@@ -126,36 +126,50 @@ rules:
           domain:
             match: mask-api.icloud.com
     policy: REJECT-DROP
+map_locals:
+- match: ^https:\/\/nsringo\.github\.io\/api\/WeatherKit(?:\?.*)?$
+  to: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/iRingo.WeatherKit.PreferencePanes.json
+  status_code: 200
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Cache-Control: no-store
+    X-PreferencePanes-Version: 4.1.1
 scriptings:
+- http_request:
+    name: PreferencePanes.API
+    match: ^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$
+    script_url: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
+    max_size: 65536
+    body_required: true
 - http_response:
     name: 🌤 WeatherKit.api.v1.availability.response
     match: ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/
-    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.0/response.bundle.js
+    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/response.bundle.js
     env:
       _compat.$argument: DataSets="{{{DataSets}}}"&Weather.Provider="{{{Weather.Provider}}}"&WeatherAlerts.Provider="{{{WeatherAlerts.Provider}}}"&NextHour.Provider="{{{NextHour.Provider}}}"&AirQuality.Current.Pollutants.Provider="{{{AirQuality.Current.Pollutants.Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality.Calculate.Algorithm}}}"&API.ColorfulClouds.Token="{{{API.ColorfulClouds.Token}}}"&API.QWeather.Host="{{{API.QWeather.Host}}}"&API.QWeather.Token="{{{API.QWeather.Token}}}"&API.WAQI.Token="{{{API.WAQI.Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
 - http_request:
     name: 🌤 WeatherKit.api.v1.airQualityScale.request
     match: ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/
-    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.0/request.bundle.js
+    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/request.bundle.js
     env:
       _compat.$argument: DataSets="{{{DataSets}}}"&Weather.Provider="{{{Weather.Provider}}}"&WeatherAlerts.Provider="{{{WeatherAlerts.Provider}}}"&NextHour.Provider="{{{NextHour.Provider}}}"&AirQuality.Current.Pollutants.Provider="{{{AirQuality.Current.Pollutants.Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality.Calculate.Algorithm}}}"&API.ColorfulClouds.Token="{{{API.ColorfulClouds.Token}}}"&API.QWeather.Host="{{{API.QWeather.Host}}}"&API.QWeather.Token="{{{API.QWeather.Token}}}"&API.WAQI.Token="{{{API.WAQI.Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
 - http_request:
     name: 🌤 WeatherKit.api.v1.weatherAlerts.html.request
     match: ^https?://weatherkit\.apple\.com/api/v1/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$)
-    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.0/request.bundle.js
+    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/request.bundle.js
     env:
       _compat.$argument: DataSets="{{{DataSets}}}"&Weather.Provider="{{{Weather.Provider}}}"&WeatherAlerts.Provider="{{{WeatherAlerts.Provider}}}"&NextHour.Provider="{{{NextHour.Provider}}}"&AirQuality.Current.Pollutants.Provider="{{{AirQuality.Current.Pollutants.Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality.Calculate.Algorithm}}}"&API.ColorfulClouds.Token="{{{API.ColorfulClouds.Token}}}"&API.QWeather.Host="{{{API.QWeather.Host}}}"&API.QWeather.Token="{{{API.QWeather.Token}}}"&API.WAQI.Token="{{{API.WAQI.Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
 - http_request:
     name: 🌤 WeatherKit.api.v1.weatherAlerts.api.request
     match: ^https?://weatherkit\.apple\.com/api/v1/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$)
-    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.0/request.bundle.js
+    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/request.bundle.js
     env:
       _compat.$argument: DataSets="{{{DataSets}}}"&Weather.Provider="{{{Weather.Provider}}}"&WeatherAlerts.Provider="{{{WeatherAlerts.Provider}}}"&NextHour.Provider="{{{NextHour.Provider}}}"&AirQuality.Current.Pollutants.Provider="{{{AirQuality.Current.Pollutants.Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality.Calculate.Algorithm}}}"&API.ColorfulClouds.Token="{{{API.ColorfulClouds.Token}}}"&API.QWeather.Host="{{{API.QWeather.Host}}}"&API.QWeather.Token="{{{API.QWeather.Token}}}"&API.WAQI.Token="{{{API.WAQI.Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
 - http_response:
     name: 🌤 WeatherKit.api.v2.weather.response
     match: ^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/
-    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.0/response.bundle.js
+    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/response.bundle.js
     env:
       _compat.$argument: DataSets="{{{DataSets}}}"&Weather.Provider="{{{Weather.Provider}}}"&WeatherAlerts.Provider="{{{WeatherAlerts.Provider}}}"&NextHour.Provider="{{{NextHour.Provider}}}"&AirQuality.Current.Pollutants.Provider="{{{AirQuality.Current.Pollutants.Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality.Calculate.Algorithm}}}"&API.ColorfulClouds.Token="{{{API.ColorfulClouds.Token}}}"&API.QWeather.Host="{{{API.QWeather.Host}}}"&API.QWeather.Token="{{{API.QWeather.Token}}}"&API.WAQI.Token="{{{API.WAQI.Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -163,7 +177,7 @@ scriptings:
 - http_response:
     name: 🌤 WeatherKit.api.v3.weather.response
     match: ^https?:\/\/weatherkit\.apple\.com\/api\/v3\/weather\/
-    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.0/response.bundle.js
+    script_url: https://raw.githubusercontent.com/imacte/WeatherKit/egern/release/v4.1.1/response.bundle.js
     env:
       _compat.$argument: DataSets="{{{DataSets}}}"&Weather.Provider="{{{Weather.Provider}}}"&WeatherAlerts.Provider="{{{WeatherAlerts.Provider}}}"&NextHour.Provider="{{{NextHour.Provider}}}"&AirQuality.Current.Pollutants.Provider="{{{AirQuality.Current.Pollutants.Provider}}}"&AirQuality.Calculate.Algorithm="{{{AirQuality.Calculate.Algorithm}}}"&API.ColorfulClouds.Token="{{{API.ColorfulClouds.Token}}}"&API.QWeather.Host="{{{API.QWeather.Host}}}"&API.QWeather.Token="{{{API.QWeather.Token}}}"&API.WAQI.Token="{{{API.WAQI.Token}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -172,3 +186,4 @@ mitm:
   hostnames:
     includes:
     - weatherkit.apple.com
+    - nsringo.github.io

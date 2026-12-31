@@ -5,19 +5,19 @@
   "role": "weather-module",
   "releases": [
     {
-      "tag": "v4.1.0",
+      "tag": "v4.1.1",
       "assets": [
         {
-          "path": "release/v4.1.0/iRingo.WeatherKit.yaml",
-          "sha256": "sha256:03850191c425a79d799430b5917de775c88424b85ed7c43593d525148a46ffe9"
+          "path": "release/v4.1.1/iRingo.WeatherKit.yaml",
+          "sha256": "sha256:adbbd685dd41df7079030b7c853ff17176e949e5e4a20a5a9ac40a9d51257f48"
         },
         {
-          "path": "release/v4.1.0/response.bundle.js",
-          "sha256": "sha256:c4fba1badf4f13773a3b9794005bc1b3e34a170348c6e39b9ea157cd7f04d8c2"
+          "path": "release/v4.1.1/response.bundle.js",
+          "sha256": "sha256:7f7fc7c107c3b0712bbf84db67a6f5b89ccdf1f0f17fba61a79d8bcec496a175"
         },
         {
-          "path": "release/v4.1.0/request.bundle.js",
-          "sha256": "sha256:264b6a65b8eb5f3ff45c4de4d1b1e13884cb9178bbe4bad6e5a3d00505fa043f"
+          "path": "release/v4.1.1/request.bundle.js",
+          "sha256": "sha256:b02c8be366dcc52fb1bc75f3c7cba19d2e17ff062e1622c9d79ce2a69ae375ca"
         }
       ]
     }
@@ -25,8 +25,8 @@
   "managed_paths": [
     "EGERN-MIRROR.json",
     "modules/WeatherKit.yaml",
-    "release/v4.1.0/iRingo.WeatherKit.yaml",
-    "release/v4.1.0/request.bundle.js",
-    "release/v4.1.0/response.bundle.js"
+    "release/v4.1.1/iRingo.WeatherKit.yaml",
+    "release/v4.1.1/request.bundle.js",
+    "release/v4.1.1/response.bundle.js"
   ]
 }
